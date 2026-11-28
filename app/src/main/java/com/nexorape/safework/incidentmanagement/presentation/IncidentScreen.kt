@@ -105,6 +105,7 @@ fun statusResource(status: IncidentStatus): Int = when (status) {
     IncidentStatus.OPEN -> R.string.incident_open
     IncidentStatus.ASSIGNED -> R.string.incident_assigned
     IncidentStatus.IN_PROGRESS -> R.string.incident_in_progress
+    IncidentStatus.PENDING_REVIEW -> R.string.collab_pending_review
     IncidentStatus.CLOSED -> R.string.incident_closed
 }
 
@@ -117,6 +118,9 @@ fun incidentError(error: IncidentFailure): Int = when (error) {
     IncidentFailure.NETWORK -> R.string.iam_error_network
     IncidentFailure.NOT_CONFIGURED -> R.string.iam_error_configuration
     IncidentFailure.STORAGE -> R.string.iam_error_storage
+    IncidentFailure.FILE_TOO_LARGE -> R.string.evidence_too_large
+    IncidentFailure.UNSUPPORTED_FILE -> R.string.evidence_unsupported
+    IncidentFailure.VIEWER_UNAVAILABLE -> R.string.evidence_no_viewer
     IncidentFailure.SERVER, IncidentFailure.INVALID_RESPONSE -> R.string.iam_error_server
 }
 

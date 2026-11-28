@@ -1,0 +1,9 @@
+<resources>
+    <string name="push_title">Notificaciones del teléfono</string>
+    <string name="push_help">Recibe un aviso cuando haya novedades. Los detalles permanecen dentro de tu cuenta.</string>
+    <string name="push_enable">Activar</string>
+    <string name="push_disable">Desactivar</string>
+    <string name="push_enabled">Activadas para esta sesión.</string>
+    <string name="push_permission">Permite las notificaciones en los ajustes del teléfono para recibir avisos.</string>
+    <string name="push_generic_update">Hay novedades de tu trabajo. Abre SafeWork para verlas.</string>
+</resources>

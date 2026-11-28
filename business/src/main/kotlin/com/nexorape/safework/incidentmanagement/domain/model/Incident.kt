@@ -15,11 +15,12 @@ import com.nexorape.safework.iam.domain.model.UserId
 }
 
 enum class IncidentStatus {
-    OPEN, ASSIGNED, IN_PROGRESS, CLOSED;
+    OPEN, ASSIGNED, IN_PROGRESS, PENDING_REVIEW, CLOSED;
     fun permits(next: IncidentStatus) = when (this) {
         OPEN -> next == ASSIGNED
         ASSIGNED -> next == IN_PROGRESS
-        IN_PROGRESS -> next == CLOSED
+        IN_PROGRESS -> next == PENDING_REVIEW
+        PENDING_REVIEW -> next == CLOSED || next == IN_PROGRESS
         CLOSED -> false
     }
 }
@@ -27,7 +28,7 @@ enum class IncidentStatus {
 data class Incident(
     val id: IncidentId, val reporterId: UserId, val companyId: CompanyId,
     val title: IncidentTitle, val description: IncidentDescription, val location: IncidentLocation,
-    val status: IncidentStatus, val documentUrl: String?, val reporterName: String, val assigneeName: String?,
+    val status: IncidentStatus, val documentUrl: String?, val reporterName: String, val assigneeName: String?, val assigneeId: UserId? = null,
 )
 
 data class IncidentDraft(val title: IncidentTitle, val description: IncidentDescription, val location: IncidentLocation)

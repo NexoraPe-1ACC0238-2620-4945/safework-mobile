@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_reset_title">Restablecer contraseña</string>
+    <string name="account_verify_title">Verificación de correo</string>
+    <string name="account_forgot">¿Olvidaste tu contraseña?</string>
+    <string name="account_done">Listo</string>
+    <string name="account_confirm">Confirmar</string>
+    <string name="account_code">Código del correo</string>
+    <string name="account_send_code">Enviar código</string>
+    <string name="account_repeat_password">Repite la contraseña</string>
+    <string name="account_code_help">Solicita un código y pégalo aquí. Vence en 15 minutos y solo se usa una vez.</string>
+    <string name="account_code_sent">Si la cuenta es válida, se envió un código. Revisa spam. Espera un minuto antes de solicitar otro.</string>
+    <string name="account_reset_done">Contraseña actualizada. Inicia sesión con tu nueva contraseña. Las sesiones anteriores se cerraron.</string>
+    <string name="account_verified">Tu correo está verificado. Tu membresía no ha cambiado.</string>
+    <string name="account_service_unavailable">Este servicio aún no está disponible. Inténtalo más tarde.</string>
+</resources>

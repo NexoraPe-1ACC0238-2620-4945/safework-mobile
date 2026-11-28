@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_reset_title">Reset password</string>
+    <string name="account_verify_title">Email verification</string>
+    <string name="account_forgot">Forgot password?</string>
+    <string name="account_done">Done</string>
+    <string name="account_confirm">Confirm</string>
+    <string name="account_code">Code from email</string>
+    <string name="account_send_code">Send code</string>
+    <string name="account_repeat_password">Repeat password</string>
+    <string name="account_code_help">Request a code and paste it here. It expires in 15 minutes and can be used once.</string>
+    <string name="account_code_sent">If the account is eligible, a code has been sent. Check spam too. Wait one minute before requesting another.</string>
+    <string name="account_reset_done">Password updated. Sign in with your new password. All previous sessions have ended.</string>
+    <string name="account_verified">Your email is verified. Company membership is unchanged.</string>
+    <string name="account_service_unavailable">This service is not available yet. Please try again later.</string>
+</resources>

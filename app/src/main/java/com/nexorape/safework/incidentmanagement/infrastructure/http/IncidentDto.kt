@@ -12,6 +12,7 @@ internal object IncidentDto {
         fun optional(key: String) = json[key]?.takeUnless { it.isJsonNull }?.asString
         return Incident(IncidentId(id("id")), UserId(id("userId")), CompanyId(id("companyId")),
             IncidentTitle.of(string("title")), IncidentDescription.of(string("description")), IncidentLocation.of(string("location")),
-            IncidentStatus.valueOf(string("status")), optional("documentUrl"), string("reporterName"), optional("assigneeName"))
+            IncidentStatus.valueOf(string("status")), optional("documentUrl"), string("reporterName"), optional("assigneeName"),
+            json["assigneeId"]?.takeUnless { it.isJsonNull }?.let { UserId(it.asBigDecimal.longValueExact()) })
     }
 }

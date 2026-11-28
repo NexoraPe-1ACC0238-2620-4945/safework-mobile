@@ -31,7 +31,7 @@ private fun NotificationPreviewShell(state: NotificationUiState) = SafeWorkTheme
         SafeWorkNavItem(stringResource(R.string.design_nav_profile), SafeWorkIcons.Person),
         SafeWorkNavItem(stringResource(R.string.incidents_title), SafeWorkIcons.Incidents),
         SafeWorkNavItem(stringResource(R.string.design_nav_notifications), SafeWorkIcons.Bell)), 2, {}) {
-        NotificationContent(state, {})
+        NotificationContent(state, {}, {})
     }
 }
 

@@ -1,0 +1,9 @@
+<resources>
+    <string name="push_title">Phone notifications</string>
+    <string name="push_help">Receive a reminder when SafeWork has an update. Details stay inside your account.</string>
+    <string name="push_enable">Enable</string>
+    <string name="push_disable">Disable</string>
+    <string name="push_enabled">Enabled for this session.</string>
+    <string name="push_permission">Allow notifications in your phone settings to receive updates.</string>
+    <string name="push_generic_update">You have a workplace update. Open SafeWork to view it.</string>
+</resources>

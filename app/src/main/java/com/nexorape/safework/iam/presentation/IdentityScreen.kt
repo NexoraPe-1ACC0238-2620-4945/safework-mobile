@@ -19,7 +19,7 @@ import com.nexorape.safework.core.designsystem.components.*
 import com.nexorape.safework.iam.domain.repositories.IdentityFailure
 
 @Composable
-fun IdentityRoute(viewModel: IdentityViewModel, embedded: Boolean = false) {
+fun IdentityRoute(viewModel: IdentityViewModel, embedded: Boolean = false, onAccountSecurity: (Boolean) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, viewModel) {
@@ -31,7 +31,7 @@ fun IdentityRoute(viewModel: IdentityViewModel, embedded: Boolean = false) {
         viewModel.navigate(if (state.user == null) IdentityScreen.LOGIN else IdentityScreen.PROFILE)
     }
     IdentityContent(state, IdentityActions(viewModel::login, viewModel::register, viewModel::refresh,
-        viewModel::saveProfile, viewModel::logout, viewModel::navigate, viewModel::restore), embedded)
+        viewModel::saveProfile, viewModel::logout, viewModel::navigate, viewModel::restore, onAccountSecurity), embedded)
 }
 
 /** UI callbacks only. The existing ViewModel remains responsible for every IAM operation. */
@@ -43,6 +43,7 @@ internal data class IdentityActions(
     val logout: () -> Unit,
     val navigate: (IdentityScreen) -> Unit,
     val restore: () -> Unit,
+    val accountSecurity: (Boolean) -> Unit = {},
 )
 
 @Composable
@@ -95,6 +96,9 @@ private fun LoginForm(state: IdentityUiState, actions: IdentityActions) {
         SafeWorkSecretField(password, { password = it }, stringResource(R.string.iam_password), !state.busy)
         SafeWorkPrimaryButton(stringResource(R.string.iam_login),
             { actions.login(email, password); password = "" }, !state.busy)
+        TextButton(onClick = { password = ""; actions.accountSecurity(true) }, enabled = !state.busy) {
+            Text(stringResource(R.string.account_forgot))
+        }
     }
     TextButton(onClick = { password = ""; actions.navigate(IdentityScreen.REGISTER) }, enabled = !state.busy,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -139,6 +143,9 @@ private fun Profile(state: IdentityUiState, actions: IdentityActions) {
         Text(user.fullName.value, style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() })
         SafeWorkDetail(SafeWorkIcons.Email, stringResource(R.string.iam_email), user.email.value)
+        TextButton(onClick = { actions.accountSecurity(false) }, enabled = !state.busy) {
+            Text(stringResource(R.string.account_verify_title))
+        }
         SafeWorkDetail(SafeWorkIcons.Phone, stringResource(R.string.iam_phone_label),
             user.phone?.value ?: stringResource(R.string.iam_not_provided))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -188,6 +195,7 @@ internal fun errorResource(error: IdentityFailure): Int = when (error) {
     IdentityFailure.NETWORK -> R.string.iam_error_network
     IdentityFailure.STORAGE -> R.string.iam_error_storage
     IdentityFailure.NOT_CONFIGURED -> R.string.iam_error_configuration
+    IdentityFailure.SERVICE_UNAVAILABLE -> R.string.account_service_unavailable
     IdentityFailure.SERVER, IdentityFailure.INVALID_RESPONSE -> R.string.iam_error_server
 }
 

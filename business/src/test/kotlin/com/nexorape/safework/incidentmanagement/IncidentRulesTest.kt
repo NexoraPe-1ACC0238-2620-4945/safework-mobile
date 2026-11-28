@@ -14,7 +14,10 @@ class IncidentRulesTest {
         invalid { IncidentLocation.of(" ") }; invalid { IncidentId(0) }; invalid { IncidentTitle.of("\uD800") }
         assertTrue(IncidentStatus.OPEN.permits(IncidentStatus.ASSIGNED))
         assertTrue(IncidentStatus.ASSIGNED.permits(IncidentStatus.IN_PROGRESS))
-        assertTrue(IncidentStatus.IN_PROGRESS.permits(IncidentStatus.CLOSED))
+        assertFalse(IncidentStatus.IN_PROGRESS.permits(IncidentStatus.CLOSED))
+        assertTrue(IncidentStatus.IN_PROGRESS.permits(IncidentStatus.PENDING_REVIEW))
+        assertTrue(IncidentStatus.PENDING_REVIEW.permits(IncidentStatus.CLOSED))
+        assertTrue(IncidentStatus.PENDING_REVIEW.permits(IncidentStatus.IN_PROGRESS))
         assertFalse(IncidentStatus.OPEN.permits(IncidentStatus.CLOSED))
         assertFalse(IncidentStatus.CLOSED.permits(IncidentStatus.OPEN))
     }

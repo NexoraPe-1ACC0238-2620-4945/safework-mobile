@@ -1,0 +1,14 @@
+<resources>
+    <string name="evidence_title">Evidence</string>
+    <string name="evidence_limits">One JPEG, PNG or PDF, up to 5 MB.</string>
+    <string name="evidence_open">Open evidence</string>
+    <string name="evidence_choose">Choose evidence</string>
+    <string name="evidence_remove">Remove evidence</string>
+    <string name="evidence_replace">Replace evidence?</string>
+    <string name="evidence_change_help">This changes the existing attachment for everyone in the company.</string>
+    <string name="evidence_empty">No evidence attached.</string>
+    <string name="evidence_size">%1$d KB</string>
+    <string name="evidence_too_large">Choose a file no larger than 5 MB.</string>
+    <string name="evidence_unsupported">Choose a JPEG, PNG or PDF file.</string>
+    <string name="evidence_no_viewer">No app could open this file. Install a compatible viewer.</string>
+</resources>

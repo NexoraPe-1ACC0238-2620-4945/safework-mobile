@@ -18,7 +18,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nexorape.safework.R
 import com.nexorape.safework.core.designsystem.components.*
 import com.nexorape.safework.core.configuration.AppGraph
-import com.nexorape.safework.iam.domain.model.Role
 import com.nexorape.safework.iam.presentation.*
 import com.nexorape.safework.iam.application.CompanyUseCases
 import com.nexorape.safework.iam.infrastructure.http.HttpCompanyRepository
@@ -29,7 +28,7 @@ import com.nexorape.safework.incidentmanagement.infrastructure.http.HttpIncident
 import com.nexorape.safework.incidentmanagement.infrastructure.http.HttpIncidentRepository
 import com.nexorape.safework.incidentmanagement.infrastructure.location.DeviceLocation
 import com.nexorape.safework.incidentmanagement.presentation.*
-import com.nexorape.safework.notificationmanagement.application.GetUserNotifications
+import com.nexorape.safework.notificationmanagement.application.NotificationUseCases
 import com.nexorape.safework.notificationmanagement.infrastructure.http.HttpNotificationRepository
 import com.nexorape.safework.notificationmanagement.presentation.*
 
@@ -40,7 +39,15 @@ fun SafeWorkNavigation(identity: IdentityViewModel, graph: AppGraph) {
     val state by identity.state.collectAsStateWithLifecycle()
     val revision by graph.sessions.invalidations.collectAsStateWithLifecycle()
     val user = state.user
-    if (user == null || state.screen != IdentityScreen.PROFILE) { IdentityRoute(identity); return }
+    var accountAction by remember(revision, user?.id) { mutableStateOf<Boolean?>(null) }
+    accountAction?.let { reset ->
+        key(revision, user?.id, reset) {
+            AccountSecurityDialog(graph.accountSecurity, reset) { accountAction = null }
+        }
+    }
+    if (user == null || state.screen != IdentityScreen.PROFILE) {
+        IdentityRoute(identity, onAccountSecurity = { accountAction = it }); return
+    }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, identity) {
         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_START) identity.refresh() }
@@ -82,7 +89,10 @@ fun SafeWorkNavigation(identity: IdentityViewModel, graph: AppGraph) {
                         }
                     })
                 IncidentRoute(incidentModel) { incident, busy, changed ->
-                    if (Role.EMPLOYER in user.roles) {
+                    key(user.id, incident.id, incident.status, revision) {
+                        EvidenceSection(graph.evidence, incident, user)
+                    }
+                    if (user.canAccessCompany) {
                         val handling: IncidentHandlingViewModel = viewModel(key = "handling-${user.id.value}-${incident.id.value}-$revision",
                             factory = object : ViewModelProvider.Factory {
                                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -101,10 +111,10 @@ fun SafeWorkNavigation(identity: IdentityViewModel, graph: AppGraph) {
                         override fun <T : ViewModel> create(modelClass: Class<T>): T {
                             require(modelClass == NotificationViewModel::class.java)
                             @Suppress("UNCHECKED_CAST")
-                            return NotificationViewModel(GetUserNotifications(HttpNotificationRepository(graph.api)), user, graph.sessions.invalidations) as T
+                            return NotificationViewModel(NotificationUseCases(HttpNotificationRepository(graph.api)), user, graph.sessions.invalidations) as T
                         }
                     })
-                NotificationRoute(notifications)
-            } else IdentityRoute(identity, embedded = true)
+                NotificationRoute(notifications) { PushSettings(graph.pushCases, user, notifications::refresh) }
+            } else IdentityRoute(identity, embedded = true, onAccountSecurity = { accountAction = it })
     }
 }

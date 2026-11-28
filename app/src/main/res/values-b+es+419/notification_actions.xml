@@ -1,0 +1,4 @@
+<resources>
+    <string name="notification_mark_read">Marcar como leída</string>
+    <string name="notification_read">Leída</string>
+</resources>

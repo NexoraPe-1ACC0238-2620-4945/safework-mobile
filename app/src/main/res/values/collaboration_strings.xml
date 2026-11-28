@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collab_pending_review">Pending review</string>
+    <string name="collab_assign">Assign incident</string>
+    <string name="collab_reassign">Reassign incident</string>
+    <string name="collab_choose">Choose an active member</string>
+    <string name="collab_no_members">No other active members</string>
+    <string name="collab_submit">Submit resolution</string>
+    <string name="collab_approve">Approve and close</string>
+    <string name="collab_return">Return for correction</string>
+    <string name="collab_history">Incident discussion and history</string>
+    <string name="collab_comment">Comment</string>
+    <string name="collab_details">Details or reason</string>
+    <string name="collab_send">Submit</string>
+    <string name="collab_more">Older activity</string>
+    <string name="collab_member_id">Member ID: %1$d</string>
+    <string name="collab_reported">Reported</string>
+    <string name="collab_reassigned">Reassigned</string>
+    <string name="collab_submitted">Resolution submitted</string>
+    <string name="collab_returned">Resolution returned</string>
+</resources>

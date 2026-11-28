@@ -51,7 +51,7 @@ class HandlingHttpTest {
         val taken = cases.take(incident, actor)
         assertEquals(actor.id, taken.responsibleId); assertEquals(Instant.parse("2026-10-08T12:00:00Z"), taken.assignedAt)
         val started = cases.start(incident.copy(status = IncidentStatus.ASSIGNED), taken, actor)
-        cases.close(started, taken.copy(status = IncidentStatus.IN_PROGRESS), actor)
+        cases.close(started.copy(status = IncidentStatus.PENDING_REVIEW), taken.copy(status = IncidentStatus.PENDING_REVIEW), actor)
         val request = server.takeRequest()
         assertEquals(setOf("incidentId"), JsonParser.parseString(request.body.readUtf8()).asJsonObject.keySet())
         assertEquals("/api/v1/assignments", request.path)

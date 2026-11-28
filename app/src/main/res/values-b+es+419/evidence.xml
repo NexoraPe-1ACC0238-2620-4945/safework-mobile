@@ -1,0 +1,14 @@
+<resources>
+    <string name="evidence_title">Evidencia</string>
+    <string name="evidence_limits">Un JPEG, PNG o PDF, hasta 5 MB.</string>
+    <string name="evidence_open">Abrir evidencia</string>
+    <string name="evidence_choose">Elegir evidencia</string>
+    <string name="evidence_remove">Eliminar evidencia</string>
+    <string name="evidence_replace">¿Reemplazar evidencia?</string>
+    <string name="evidence_change_help">Esto cambia el adjunto existente para todos los miembros de la empresa.</string>
+    <string name="evidence_empty">No hay evidencia adjunta.</string>
+    <string name="evidence_size">%1$d KB</string>
+    <string name="evidence_too_large">Elige un archivo de hasta 5 MB.</string>
+    <string name="evidence_unsupported">Elige un archivo JPEG, PNG o PDF.</string>
+    <string name="evidence_no_viewer">No se pudo abrir el archivo. Instala un visor compatible.</string>
+</resources>

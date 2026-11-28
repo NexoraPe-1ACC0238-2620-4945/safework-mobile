@@ -69,13 +69,14 @@ class ApiClient(
                         if (path == "api/v1/authentication/sign-up" && serverCode == "EMAIL_UNAVAILABLE")
                             "EMAIL_UNAVAILABLE" else "CONFLICT"
                     }
-                    429 -> "RATE_LIMITED"; else -> "SERVER"
+                    413 -> "FILE_TOO_LARGE"; 429 -> "RATE_LIMITED"; 503 -> "SERVICE_UNAVAILABLE"; else -> "SERVER"
                 }
                 throw ApiException(it.code, code)
             }
-            if (expected == 204) return@use null
+            if (expected == 204 || expected == 202) return@use null
             val responseBody = it.body ?: throw ApiException(0, "INVALID_RESPONSE")
-            if (responseBody.source().request(1_048_577)) throw ApiException(0, "INVALID_RESPONSE")
+            val limit = if (Regex("api/v1/incidents/[0-9]+/evidence/content").matches(path)) 8_388_608L else 1_048_576L
+            if (responseBody.source().request(limit + 1)) throw ApiException(0, "INVALID_RESPONSE")
             try { JsonParser.parseString(responseBody.string()).also { json ->
                 if (json.isJsonNull) throw ApiException(0, "INVALID_RESPONSE")
             } } catch (_: RuntimeException) { throw ApiException(0, "INVALID_RESPONSE") }
